@@ -1,0 +1,52 @@
+html {
+    box-sizing: border-box;
+    overflow: -moz-scrollbars-vertical;
+    overflow-y: scroll;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    background: #fafafa;
+}
+
+.swagger-ui .wrapper { width: 100%; max-width: 1600px; padding-inline: clamp(12px, 3vw, 48px); }
+.swagger-ui .info .title { font-size: clamp(30px, 4vw, 48px); overflow-wrap: anywhere; }
+.swagger-ui .opblock .opblock-summary { min-height: 60px; padding: 8px 12px; }
+.swagger-ui .opblock .opblock-summary-path { font-size: clamp(16px, 1.6vw, 21px); min-width: 0; overflow-wrap: anywhere; }
+.swagger-ui .opblock .opblock-summary-method { font-size: 16px; padding: 8px; }
+.swagger-ui .opblock-summary-control { min-width: 0; }
+.swagger-ui .btn, .swagger-ui select, .swagger-ui input:not([type=checkbox]),
+.swagger-ui textarea { font-size: 16px; max-width: 100%; }
+.swagger-ui .btn { min-height: 42px; }
+.swagger-ui .opblock .opblock-section-header h4, .swagger-ui .parameter__name,
+.swagger-ui .responses-inner h4 { font-size: 18px; }
+.swagger-ui .opblock-description-wrapper p, .swagger-ui .response-col_description,
+.swagger-ui .renderedMarkdown p, .swagger-ui .dialog-ux .modal-ux-content p { font-size: 16px; line-height: 1.55; }
+.swagger-ui .highlight-code pre, .swagger-ui .microlight, .swagger-ui .model { font-size: 15px; }
+.swagger-ui .opblock-body, .swagger-ui .model-box { min-width: 0; max-width: 100%; overflow-x: auto; }
+.swagger-ui .dialog-ux .modal-ux { width: min(640px, calc(100% - 24px)); min-width: 0; max-height: 90vh; overflow: auto; }
+@media (max-width: 680px) {
+  .swagger-ui .opblock .opblock-summary { padding: 6px; }
+  .swagger-ui .opblock .opblock-summary-method { min-width: 52px; font-size: 14px; }
+  .swagger-ui .opblock-tag { font-size: 21px; overflow-wrap: anywhere; }
+  .swagger-ui .opblock .opblock-summary-path { flex-shrink: 1; max-width: none; word-break: break-word; }
+  .swagger-ui .scheme-container .schemes { flex-wrap: wrap; gap: 12px; }
+  .swagger-ui .servers, .swagger-ui .servers > label { max-width: 100%; min-width: 0; }
+  .swagger-ui .opblock-section-header { flex-wrap: wrap; gap: 8px; }
+  .swagger-ui .parameters-container, .swagger-ui .responses-inner, .swagger-ui .table-container { max-width: 100%; overflow-x: auto; }
+  .swagger-ui .info { margin: 24px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swagger-ui .btn { transition: background-color 160ms, box-shadow 160ms; }
+  .swagger-ui .opblock.is-open .opblock-body { animation: api-reveal 160ms ease-out; }
+  @keyframes api-reveal { from { opacity: .5; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swagger-ui *, .swagger-ui *::before, .swagger-ui *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}

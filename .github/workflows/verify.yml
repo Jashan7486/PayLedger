@@ -1,0 +1,28 @@
+name: PayLedger checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ledger
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: payledger
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      JDBC_URL: jdbc:postgresql://localhost:5432/payledger
+      DB_USER: ledger
+      DB_PASSWORD: ci-only
+      JWT_SECRET: ZGV2ZWxvcG1lbnQtb25seS1rZXktZm9yLXRlc3RzLTMyLWJ5dGVz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25", cache: maven}
+      - run: mvn -B -f backend/pom.xml verify
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci && npm run build
+        working-directory: frontend
